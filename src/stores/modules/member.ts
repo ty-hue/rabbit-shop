@@ -25,8 +25,18 @@ export const useMemberStore = defineStore(
       clearProfile,
     }
   },
-  // TODO: 持久化
+  // TODO: 持久化 （使用 uni-app 提供的本地存储）
   {
-    persist: true,
+    persist: {
+      storage: {
+        getItem(key) {
+          return uni.getStorageSync(key)
+        },
+        setItem(key, val) {
+          console.log(key, val)
+          uni.setStorageSync(key, val)
+        },
+      },
+    },
   },
 )
